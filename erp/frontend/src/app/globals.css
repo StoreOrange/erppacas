@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* Variables globales de color y superficie.
+   Aqui concentramos la identidad visual para no repetir colores sueltos. */
+:root {
+  --background: #f7f3fb;
+  --foreground: #1f1631;
+  --surface: #fcf9ff;
+  --surface-strong: #f1e8fb;
+  --line: #e8dbf5;
+  --line-strong: #c9b0e5;
+  --muted: #736587;
+  --ink: #211632;
+  --accent: #7c4bb3;
+  --accent-soft: #eddffb;
+  --accent-deep: #5d2f92;
+  --glass: rgba(255, 255, 255, 0.7);
+  --shadow: 0 24px 70px rgba(76, 33, 116, 0.12);
+  --login-visual-image: none;
+}
+
+/* Exponemos variables a Tailwind v4 para poder usarlas como tokens de diseno. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+/* Reset pequeno y util para que padding y borde no rompan el layout. */
+* {
+  box-sizing: border-box;
+}
+
+/* Mejora ligera de navegacion visual entre secciones. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base general de fondo, color y tipografia del proyecto. */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), "Helvetica Neue", sans-serif;
+}
+
+/* Los titulos importantes usan la familia mas elegante del sistema. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Color de seleccion de texto alineado con la marca. */
+::selection {
+  background: rgba(124, 75, 179, 0.18);
+}
+
+/* Fondo general de la pantalla de login. */
+.login-stage {
+  background:
+    radial-gradient(circle at top left, rgba(173, 132, 219, 0.28), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(111, 54, 172, 0.18), transparent 34%),
+    linear-gradient(180deg, #fbf8ff 0%, #f5eefc 55%, #f3eff8 100%);
+}
+
+/* Contenedor translucido del login. */
+.login-shell {
+  box-shadow: var(--shadow);
+}
+
+/* Panel visual del login:
+   admite imagen opcional y una capa de color de marca encima. */
+.login-visual {
+  background-image:
+    linear-gradient(180deg, rgba(34, 21, 52, 0.14), rgba(34, 21, 52, 0.56)),
+    var(--login-visual-image),
+    radial-gradient(circle at top, rgba(214, 188, 245, 0.92), rgba(124, 75, 179, 0.98));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Marco interior sutil para dar mas sensacion premium al panel visual. */
+.login-visual::after {
+  content: "";
+  position: absolute;
+  inset: 1.1rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+/* Estilo comun para inputs elegantes del login. */
+.input-elegant {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+/* Estado focus para mejorar feedback visual del formulario. */
+.input-elegant:focus {
+  box-shadow: 0 0 0 5px rgba(124, 75, 179, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Estilo base del boton principal del login. */
+.button-elegant {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+/* Hover suave para dar sensacion de boton activo y premium. */
+.button-elegant:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 35px rgba(93, 47, 146, 0.24);
+}
+
+/* Fondo general del home/dashboard. */
+.dashboard-stage {
+  background:
+    radial-gradient(circle at top left, rgba(196, 169, 231, 0.24), transparent 24%),
+    radial-gradient(circle at right bottom, rgba(108, 60, 161, 0.14), transparent 28%),
+    linear-gradient(180deg, #fbf8ff 0%, #f5eefb 52%, #f7f3fb 100%);
+}
+
+/* Contenedor principal del dashboard. */
+.dashboard-shell {
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: var(--shadow);
+}
+
+/* Sidebar del home con un fondo mas profundo para separar navegacion y contenido. */
+.dashboard-sidebar {
+  background:
+    linear-gradient(180deg, rgba(107, 72, 147, 0.94), rgba(78, 50, 116, 0.98)),
+    radial-gradient(circle at top, rgba(236, 226, 248, 0.16), transparent 30%);
+}
+
+/* Sombra uniforme para las tarjetas del dashboard. */
+.dashboard-card {
+  box-shadow: 0 20px 45px rgba(76, 33, 116, 0.08);
+}
+
+/* Ajustes para pantallas pequenas. */
+@media (max-width: 768px) {
+  .login-stage {
+    background:
+      radial-gradient(circle at top, rgba(173, 132, 219, 0.22), transparent 32%),
+      linear-gradient(180deg, #fbf8ff 0%, #f5eefc 100%);
+  }
+
+  .dashboard-stage {
+    background:
+      radial-gradient(circle at top, rgba(196, 169, 231, 0.2), transparent 32%),
+      linear-gradient(180deg, #fbf8ff 0%, #f5eefc 100%);
+  }
+}
+
+/* En pantallas muy grandes extendemos mejor la presencia del sistema. */
+@media (min-width: 1600px) {
+  .login-shell,
+  .dashboard-shell {
+    min-height: calc(100vh - 1.5rem);
+  }
+}
